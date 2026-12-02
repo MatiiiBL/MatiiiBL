@@ -39,6 +39,13 @@ Outside class I'm on **Columbia Formula Racing**.
   </picture>
 </a>
 
+<a href="https://github.com/MatiiiBL/minillm-metal">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/minillm-metal-dark.svg">
+    <img alt="minillm-metal: a Metal GPU backend for minillm, every kernel of SmolLM2-135M's forward pass checked against minillm's reference and PyTorch and measured against the M4's own ceilings. On an M4 MacBook Air a 512-token prefill runs 3.5× faster than minillm's CPU engine, at 55% of the GPU's measured MMA ceiling; decoding one sequence is a tie in BF16 and a loss in Q8_0." src="assets/minillm-metal-light.svg" width="100%">
+  </picture>
+</a>
+
 <a href="https://github.com/MatiiiBL/tessera">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tessera-dark.svg">
@@ -96,4 +103,4 @@ Full-stack social platform in C#, React, PostgreSQL and Python. Deployed Gemma 3
 
 Spanish (native) · English (fluent) · Portuguese (advanced) · Chinese (learning)
 
-<sub>The graphics on this page are drawn by <a href="scripts/render.py">scripts/render.py</a>; the vecdex and Tessera charts plot each project's benchmark results, and the Apex track is one of its evaluation circuits.</sub>
+<sub>The graphics on this page are drawn by <a href="scripts/render.py">scripts/render.py</a>; the vecdex, minillm-metal and Tessera charts plot each project's benchmark results, and the Apex track is one of its evaluation circuits.</sub>

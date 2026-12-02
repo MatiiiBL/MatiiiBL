@@ -1075,6 +1075,106 @@ def minillm(t, mode):
     return svg
 
 
+# ---------------------------------------------------------------------------- minillm-metal
+
+# Every kernel the GPU forward pass dispatches that does arithmetic (153 of 177 rows), at its
+# FLOP/byte and achieved GFLOP/s, and the M4's measured ceilings. Source:
+# github.com/MatiiiBL/minillm-metal/blob/main/results/roofline.md
+MM_ROOF = json.loads((ROOT / "scripts" / "data" / "minillm_metal_roofline.json").read_text())
+MM_FAMILIES = [("matvec", "matvec"), ("mma", "MMA matmul"), ("attention", "attention"),
+               ("other", "rmsnorm, RoPE")]
+
+
+def roof_marker(t, family, x, y, r, ring):
+    """A kernel family's marker, as in the repository's plot: circle, square, triangle, diamond."""
+    color = {"matvec": t["series"][0], "mma": t["series"][1],
+             "attention": t["series"][2]}.get(family, t["text3"])
+    paint = f'fill="{color}" stroke="{ring}" stroke-width="1.2"'
+    if family == "matvec":
+        return f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" {paint}/>'
+    if family == "mma":
+        a = r * 0.9
+        return (f'<rect x="{n(x - a)}" y="{n(y - a)}" width="{n(2 * a)}" height="{n(2 * a)}" '
+                f'rx="1" {paint}/>')
+    if family == "attention":
+        h = r * 1.15
+        return (f'<path d="M{n(x)} {n(y - h * 1.15)} L{n(x + h)} {n(y + h * 0.75)} '
+                f'L{n(x - h)} {n(y + h * 0.75)}Z" {paint}/>')
+    d = r * 1.2
+    return (f'<path d="M{n(x)} {n(y - d)} L{n(x + d)} {n(y)} L{n(x)} {n(y + d)} L{n(x - d)} '
+            f'{n(y)}Z" {paint}/>')
+
+
+def minillm_metal(t, mode):
+    W = 1000
+    bw, mma = MM_ROOF["dram_gbs"], MM_ROOF["mma_gflops"]
+    svg = Svg(W, 0, "minillm-metal: a Metal GPU backend for minillm",
+              "Every kernel of SmolLM2-135M's forward pass in Metal, checked against minillm's "
+              "reference and PyTorch and measured against the M4's own ceilings. On an M4 "
+              "MacBook Air a 512-token prefill runs 3.5 times faster than minillm's CPU engine, "
+              "at 55% of the GPU's measured MMA ceiling; decoding one sequence is a tie in BF16 "
+              "and a loss in Q8_0. Chart: a roofline of 153 kernel measurements, decode matvecs "
+              "near the 114.4 GB/s DRAM slope, prefill matmuls at about 2 TFLOP/s under the 3.64 "
+              "TFLOP/s MMA ceiling.")
+    x = 40
+    bottom = project_left(
+        svg, t, x, "GPU kernels · Metal", "minillm-metal", "MatiiiBL/minillm-metal",
+        "A Metal GPU backend for minillm: every kernel of SmolLM2-135M's forward pass, checked "
+        "against minillm's reference and PyTorch, and measured against the M4's own memory and "
+        "compute ceilings.",
+        [("3.5×", ["faster 512-token", "prefill vs. CPU"]),
+         ("55%", ["of the measured", "MMA ceiling"]),
+         ("Exact", ["greedy-token match", "with the CPU engine"])],
+        ["Metal", "C++20", "Objective-C++", "Python", "doctest"])
+    H = big_card(svg, t, W, bottom, 384)
+    px, py, pw, ph = panel(svg, t, H, "Every kernel against the M4's roof",
+                           "GFLOP/s against FLOP/byte · log–log · 153 kernels · M4")
+
+    lx = px + 24
+    for key, label in MM_FAMILIES:
+        svg.add(roof_marker(t, key, lx + 5, py + 76, 4.2, t["card2"]))
+        lx += 16 + svg.text(F["med"], label, lx + 15, py + 80.5, 12, t["text2"]) + 16
+
+    ax0, ax1 = px + 54, px + pw - 22
+    ay0, ay1 = py + ph - 40, py + 104          # bottom, top
+    xmin, xmax = math.log10(0.2), math.log10(500)
+    ymin, ymax = math.log10(0.5), math.log10(9000)
+
+    def X(v):
+        return ax0 + (math.log10(v) - xmin) / (xmax - xmin) * (ax1 - ax0)
+
+    def Y(v):
+        return ay0 - (math.log10(v) - ymin) / (ymax - ymin) * (ay0 - ay1)
+
+    for v, label in ((1, "1"), (10, "10"), (100, "100"), (1000, "1K")):
+        svg.add(f'<line x1="{n(ax0)}" y1="{n(Y(v))}" x2="{n(ax1)}" y2="{n(Y(v))}" '
+                f'stroke="{t["grid"]}" stroke-width="1"/>')
+        svg.text(F["mono"], label, ax0 - 10, Y(v) + 4, 11, t["text3"], anchor="end")
+    svg.add(f'<line x1="{n(ax0)}" y1="{n(ay0)}" x2="{n(ax1)}" y2="{n(ay0)}" stroke="{t["border"]}" '
+            f'stroke-width="1"/>')
+    for v in (0.3, 1, 3, 10, 30, 100, 300):
+        svg.text(F["mono"], f"{v:g}", X(v), ay0 + 18, 11, t["text3"], anchor="middle")
+    svg.text(F["reg"], "FLOP/byte →", ax1, ay0 + 34, 11.5, t["text3"], anchor="end")
+
+    # The roof: the measured DRAM read slope up to the ridge, then the MMA ceiling (the FMA
+    # ceiling is 3% lower, too close to draw apart here).
+    ridge = mma / bw
+    svg.add(f'<polyline points="{n(X(0.2))},{n(Y(0.2 * bw))} {n(X(ridge))},{n(Y(mma))} '
+            f'{n(X(500))},{n(Y(mma))}" fill="none" stroke="{t["text2"]}" stroke-width="1.4" '
+            f'stroke-linejoin="round"/>')
+    svg.text(F["mono"], "MMA 3.64 TFLOP/s", ax1, Y(mma) - 7, 10.5, t["text2"], anchor="end")
+    angle = math.degrees(math.atan2(Y(10 * bw) - Y(bw), X(10) - X(1)))
+    sx, sy = X(0.25), Y(0.25 * bw)
+    svg.add(f'<g transform="rotate({angle:.2f} {n(sx)} {n(sy)})">')
+    svg.text(F["mono"], f"DRAM {bw:.1f} GB/s", sx, sy - 6, 10.5, t["text2"])
+    svg.add("</g>")
+
+    order = {"other": 0, "attention": 1, "matvec": 2, "mma": 3}
+    for ai, gflops, family in sorted(MM_ROOF["points"], key=lambda p: order[p[2]]):
+        svg.add(roof_marker(t, family, X(ai), Y(gflops), 3.6, t["card2"]))
+    return svg
+
+
 # ---------------------------------------------------------------------------- slim rows
 
 
@@ -1139,7 +1239,8 @@ def main():
     load_faces()
     ASSETS.mkdir(exist_ok=True)
     builders = {"banner": banner, "pulse": pulse, "apex": apex, "vecdex": vecdex,
-                "minillm": minillm, "tessera": tessera, "precis": precis}
+                "minillm": minillm, "minillm-metal": minillm_metal, "tessera": tessera,
+                "precis": precis}
     lines = max(len(slim_lines(spec["desc"])) for spec in SLIMS.values())
     slim_h = 110 + (lines - 1) * SLIM_DESC["lead"] + 36
     for mode, t in THEMES.items():

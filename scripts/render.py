@@ -1077,8 +1077,8 @@ def minillm(t, mode):
 
 # ---------------------------------------------------------------------------- minillm-metal
 
-# Every kernel the GPU forward pass dispatches that does arithmetic (153 of 177 rows), at its
-# FLOP/byte and achieved GFLOP/s, and the M4's measured ceilings. Source:
+# Every op call of the GPU forward pass that does arithmetic (153 of 177 rows; the 24 embedding
+# rows do none), at its FLOP/byte and achieved GFLOP/s, and the M4's measured ceilings. Source:
 # github.com/MatiiiBL/minillm-metal/blob/main/results/roofline.md
 MM_ROOF = json.loads((ROOT / "scripts" / "data" / "minillm_metal_roofline.json").read_text())
 MM_FAMILIES = [("matvec", "matvec"), ("mma", "MMA matmul"), ("attention", "attention"),
@@ -1111,24 +1111,25 @@ def minillm_metal(t, mode):
     svg = Svg(W, 0, "minillm-metal: a Metal GPU backend for minillm",
               "Every kernel of SmolLM2-135M's forward pass in Metal, checked against minillm's "
               "reference and PyTorch and measured against the M4's own ceilings. On an M4 "
-              "MacBook Air a 512-token prefill runs 3.5 times faster than minillm's CPU engine, "
-              "at 55% of the GPU's measured MMA ceiling; decoding one sequence is a tie in BF16 "
-              "and a loss in Q8_0. Chart: a roofline of 153 kernel measurements, decode matvecs "
-              "near the 114.4 GB/s DRAM slope, prefill matmuls at about 2 TFLOP/s under the 3.64 "
-              "TFLOP/s MMA ceiling.")
+              "MacBook Air a 512-token BF16 prefill runs 3.48 times faster than minillm's CPU "
+              "engine, at 55% of the GPU's measured MMA ceiling on execution time; greedy tokens "
+              "match the CPU engine exactly over 9 prompts of 96 tokens; decoding one sequence is "
+              "a tie in BF16 and a loss in Q8_0. Chart: a roofline of 153 kernel measurements, "
+              "decode matvecs near the 114.4 GB/s DRAM slope, prefill matmuls at 1.3 to 2.3 "
+              "TFLOP/s (about 2 at 512 tokens) under the 3.64 TFLOP/s MMA ceiling.")
     x = 40
     bottom = project_left(
         svg, t, x, "GPU kernels · Metal", "minillm-metal", "MatiiiBL/minillm-metal",
         "A Metal GPU backend for minillm: every kernel of SmolLM2-135M's forward pass, checked "
         "against minillm's reference and PyTorch, and measured against the M4's own memory and "
         "compute ceilings.",
-        [("3.5×", ["faster 512-token", "prefill vs. CPU"]),
-         ("55%", ["of the measured", "MMA ceiling"]),
+        [("3.48×", ["faster 512-token", "BF16 prefill vs. CPU"]),
+         ("55%", ["of the MMA ceiling,", "on GPU time"]),
          ("Exact", ["greedy-token match", "with the CPU engine"])],
         ["Metal", "C++20", "Objective-C++", "Python", "doctest"])
     H = big_card(svg, t, W, bottom, 384)
-    px, py, pw, ph = panel(svg, t, H, "Every kernel against the M4's roof",
-                           "GFLOP/s against FLOP/byte · log–log · 153 kernels · M4")
+    px, py, pw, ph = panel(svg, t, H, "The forward pass against the M4's roof",
+                           "GFLOP/s against FLOP/byte · log–log · 153 kernel measurements")
 
     lx = px + 24
     for key, label in MM_FAMILIES:

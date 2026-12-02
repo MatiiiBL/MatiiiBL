@@ -42,7 +42,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/minillm-metal">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/minillm-metal-dark.svg">
-    <img alt="minillm-metal: a Metal GPU backend for minillm, every kernel of SmolLM2-135M's forward pass checked against minillm's reference and PyTorch and measured against the M4's own ceilings. On an M4 MacBook Air a 512-token prefill runs 3.5× faster than minillm's CPU engine, at 55% of the GPU's measured MMA ceiling; decoding one sequence is a tie in BF16 and a loss in Q8_0." src="assets/minillm-metal-light.svg" width="100%">
+    <img alt="minillm-metal: a Metal GPU backend for minillm, every kernel of SmolLM2-135M's forward pass checked against minillm's reference and PyTorch and measured against the M4's own ceilings. On an M4 MacBook Air a 512-token BF16 prefill runs 3.48× faster than minillm's CPU engine, at 55% of the GPU's measured MMA ceiling on execution time; greedy tokens match the CPU engine exactly over 9 prompts of 96 tokens; decoding one sequence is a tie in BF16 and a loss in Q8_0." src="assets/minillm-metal-light.svg" width="100%">
   </picture>
 </a>
 

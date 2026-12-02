@@ -7,7 +7,7 @@ I'm a Computer Engineering student at Columbia (AI minor, class of 2029), origin
 
 Outside class I'm on **Columbia Formula Racing**.
 
-[LinkedIn](https://www.linkedin.com/in/matias-blanco-uy/) · [matias.blancobalaguer@columbia.edu](mailto:matias.blancobalaguer@columbia.edu)
+[matiiibl.github.io/myportfolio](https://matiiibl.github.io/myportfolio/) · [LinkedIn](https://www.linkedin.com/in/matias-blanco-uy/) · [matias.blancobalaguer@columbia.edu](mailto:matias.blancobalaguer@columbia.edu)
 
 ### Selected work
 

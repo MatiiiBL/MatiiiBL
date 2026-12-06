@@ -16,7 +16,7 @@ Outside class I'm on **Columbia Formula Racing**.
 | Project | What it is | Headline result |
 |---|---|---|
 | [Pulse](https://github.com/MatiiiBL/riscv-npu-soc) | RISC-V SoC + INT8 systolic NPU, SystemVerilog | MNIST 115× faster on the NPU than the CPU; 2.86 CoreMark/MHz |
-| [Apex](https://github.com/MatiiiBL/apex-driverless) | Formula Student Driverless stack, C++20 | 33/33 ten-lap runs on unseen tracks, no cone hit; MPC 341 µs p99 |
+| [Apex](https://github.com/MatiiiBL/apex-driverless) | Formula Student Driverless stack, C++20 | 33/33 ten-lap runs on unseen tracks, no cone hit; MPC 358 µs p99 |
 | [vecdex](https://github.com/MatiiiBL/HNSW_vector_search) | HNSW vector search, C++20 | 18,000 QPS at 96.4% recall@10 on SIFT1M, 1.78× FAISS HNSW |
 | [minillm](https://github.com/MatiiiBL/LLM-inference-engine) | Llama-architecture inference engine, C++20 | Greedy tokens match PyTorch exactly; Q8_0 weights 3.8× smaller |
 | [minillm-metal](https://github.com/MatiiiBL/minillm-metal) | Metal GPU backend for minillm | 512-token BF16 prefill 3.48× faster than the CPU engine |
@@ -34,7 +34,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/apex-driverless">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/apex-dark.svg">
-    <img alt="Apex: an autonomous Formula Student Driverless stack in C++20 and the simulator it races in. Lap 1 maps an unseen cone track with LiDAR, camera and EKF-SLAM; laps 2 to 10 race a minimum-curvature raceline with MPC. 33 of 33 ten-lap runs on unseen tracks finished with no cone hit, the map is accurate to 1.4 cm (median), and the MPC runs in 341 microseconds at p99." src="assets/apex-light.svg" width="100%">
+    <img alt="Apex: an autonomous Formula Student Driverless stack in C++20 and the simulator it races in. Lap 1 maps an unseen cone track with LiDAR, camera and EKF-SLAM; laps 2 to 10 race a minimum-curvature raceline with MPC. 33 of 33 ten-lap runs on unseen tracks finished with no cone hit, the map is accurate to 1.4 cm (median), and the MPC runs in 358 microseconds at p99." src="assets/apex-light.svg" width="100%">
   </picture>
 </a>
 

@@ -7,9 +7,22 @@ I'm a Computer Engineering student at Columbia (AI minor, class of 2029), origin
 
 Outside class I'm on **Columbia Formula Racing**.
 
+**Looking for a summer 2027 research internship** in computer architecture, robotics or ML systems.
+
 [matiiibl.github.io/myportfolio](https://matiiibl.github.io/myportfolio/) · [LinkedIn](https://www.linkedin.com/in/matias-blanco-uy/) · [matias.blancobalaguer@columbia.edu](mailto:matias.blancobalaguer@columbia.edu)
 
 ### Selected work
+
+| Project | What it is | Headline result |
+|---|---|---|
+| [Pulse](https://github.com/MatiiiBL/riscv-npu-soc) | RISC-V SoC + INT8 systolic NPU, SystemVerilog | MNIST 115× faster on the NPU than the CPU; 2.86 CoreMark/MHz |
+| [Apex](https://github.com/MatiiiBL/apex-driverless) | Formula Student Driverless stack, C++20 | 33/33 ten-lap runs on unseen tracks, no cone hit; MPC 341 µs p99 |
+| [vecdex](https://github.com/MatiiiBL/HNSW_vector_search) | HNSW vector search, C++20 | 18,000 QPS at 96.4% recall@10 on SIFT1M, 1.78× FAISS HNSW |
+| [minillm](https://github.com/MatiiiBL/LLM-inference-engine) | Llama-architecture inference engine, C++20 | Greedy tokens match PyTorch exactly; Q8_0 weights 3.8× smaller |
+| [minillm-metal](https://github.com/MatiiiBL/minillm-metal) | Metal GPU backend for minillm | 512-token BF16 prefill 3.48× faster than the CPU engine |
+| [Tessera](https://github.com/MatiiiBL/tessera) | Tensor compiler for Apple silicon | GPT-2 1.56× faster than PyTorch MPS on the M4 GPU |
+| [Précis](https://github.com/MatiiiBL/precis) | Parallel LLM paper-verification pipeline | 166 papers/min under simulated rate limits |
+
 
 <a href="https://github.com/MatiiiBL/riscv-npu-soc">
   <picture>

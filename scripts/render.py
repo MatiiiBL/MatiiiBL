@@ -1232,11 +1232,12 @@ SLIMS = {
             "search match NYC households to energy assistance programs."),
     "shellc": dict(
         kicker="Systems · POSIX", title="ShellC", award=None,
-        desc="A bash-like Unix shell in C: quote-aware parser, builtins, fork/exec with exit-status "
-             "reporting, SIGPIPE handling, and byte-at-a-time stdin so child processes share input "
-             "correctly. No heap allocation.",
+        desc="A small Unix shell in C: quote-aware parser, cd and exit built in, fork/exec with "
+             "exit-status reporting, SIGPIPE handling, and byte-at-a-time stdin so child processes "
+             "share input correctly. No pipes or redirection; no heap allocation.",
         tags=["C", "POSIX", "make", "CI"], repo="MatiiiBL/ShellC",
-        alt="ShellC: a small bash-like Unix shell written in C with no heap allocation."),
+        alt="ShellC: a small Unix shell written in C that runs programs, has cd and exit built "
+            "in and allocates no heap memory; it has no pipes or redirection."),
 }
 
 

@@ -90,7 +90,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/ShellC">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/shellc-dark.svg">
-    <img alt="ShellC: a bash-like Unix shell in C with no heap allocation." src="assets/shellc-light.svg" width="100%">
+    <img alt="ShellC: a small Unix shell in C with cd and exit built in and no heap allocation; no pipes or redirection." src="assets/shellc-light.svg" width="100%">
   </picture>
 </a>
 

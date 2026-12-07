@@ -847,25 +847,26 @@ def apex(t, mode):
     W = 1000
     d = APEX_TRACK
     svg = Svg(W, 0, "Apex: an autonomous Formula Student Driverless stack in C++20",
-              "An autonomous racing stack and the simulator it races in. On a cone track it has "
-              "never seen, the car maps the cones on lap 1 with LiDAR, camera and EKF-SLAM, then "
-              "races laps 2 to 10 on a minimum-curvature raceline with model predictive control. "
-              "33 of 33 ten-lap runs on unseen tracks finished with no cone hit; median map error "
-              "1.4 cm after lap 1; the MPC's p99 compute time is 358 microseconds on one core. "
-              "Drawing: a generated circuit with its cones as mapped on lap 1, the centerline and "
-              "the raceline, and a car driving the raceline at its planned speed.")
+              "An autonomous racing stack and the simulator it races in. Starting with no map, the "
+              "car maps the cones on lap 1 with LiDAR, camera and EKF-SLAM, then races laps 2 to 10 "
+              "on a minimum-curvature raceline with model predictive control. 33 of 33 ten-lap runs "
+              "on eleven tracks, each starting with no map, finished with no cone hit (the tracks "
+              "are not held out from tuning); median map error 1.4 cm after lap 1; the MPC's p99 "
+              "compute time is 358 microseconds on one core. Drawing: one of the evaluation's "
+              "generated circuits with its cones as mapped on lap 1, the centerline and the "
+              "raceline, and a car driving the raceline at its planned speed.")
     x = 40
     bottom = project_left(
         svg, t, x, "Robotics · C++20", "Apex", "MatiiiBL/apex-driverless",
-        "A Formula Student Driverless stack and the simulator it races in. On a track it has "
-        "never seen, lap 1 maps the cones with LiDAR, camera and EKF-SLAM; laps 2–10 race a "
+        "A Formula Student Driverless stack and the simulator it races in. Starting with no "
+        "map, lap 1 maps the cones with LiDAR, camera and EKF-SLAM; laps 2–10 race a "
         "minimum-curvature raceline with MPC.",
-        [("33/33", ["10-lap runs on unseen", "tracks, 0 cones hit"]),
+        [("33/33", ["10-lap runs from no", "map, 0 cones hit"]),
          ("1.4 cm", ["median map error", "after lap 1"]),
          ("358 µs", ["MPC p99 on one", "core (budget 2 ms)"])],
-        ["C++20", "EKF-SLAM", "MPC", "Eigen", "507 tests"])
+        ["C++20", "EKF-SLAM", "MPC", "Eigen", "582 tests"])
     H = big_card(svg, t, W, bottom, 384)
-    px, py, pw, ph = panel(svg, t, H, "An unseen circuit, mapped then raced",
+    px, py, pw, ph = panel(svg, t, H, "An evaluation circuit, mapped then raced",
                            "430 m generated track · cones as mapped on lap 1")
 
     # the track, rotated to fill the left of the panel

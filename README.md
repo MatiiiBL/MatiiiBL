@@ -21,7 +21,7 @@ Outside class I'm on **Columbia Formula Racing**.
 | [minillm](https://github.com/MatiiiBL/LLM-inference-engine) | Llama-architecture inference engine, C++20 | Greedy tokens match PyTorch exactly; Q8_0 weights 3.8× smaller |
 | [minillm-metal](https://github.com/MatiiiBL/minillm-metal) | Metal GPU backend for minillm | 512-token BF16 prefill 3.48× faster than the CPU engine |
 | [Tessera](https://github.com/MatiiiBL/tessera) | Tensor compiler for Apple silicon | GPT-2 1.56× faster than PyTorch MPS on the M4 GPU |
-| [Précis](https://github.com/MatiiiBL/precis) | Parallel LLM paper-verification pipeline | 166 papers/min under simulated rate limits |
+| [Précis](https://github.com/MatiiiBL/precis) | Parallel LLM paper-verification pipeline | 166 papers/min under simulated rate limits, with stand-in models |
 
 
 <a href="https://github.com/MatiiiBL/riscv-npu-soc">
@@ -69,7 +69,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/precis">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/precis-dark.svg">
-    <img alt="Précis: LLM agents that read and verify thousands of research papers in parallel. 166 papers/min under simulated API rate limits, no request paid twice after a SIGKILL, 2,896 arXiv papers parsed." src="assets/precis-light.svg" width="100%">
+    <img alt="Précis: LLM agents that read and verify thousands of research papers in parallel. Measured offline with stand-in models: 166 papers/min under simulated API rate limits and no request paid twice after a SIGKILL. 2,896 arXiv papers parsed." src="assets/precis-light.svg" width="100%">
   </picture>
 </a>
 

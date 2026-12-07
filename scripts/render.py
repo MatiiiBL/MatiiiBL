@@ -773,9 +773,10 @@ def precis(t, mode):
     W = 1000
     svg = Svg(W, 0, "Précis: parallel LLM agents that read and verify research papers",
               "LLM agents read thousands of papers in parallel; a critic checks every claim against "
-              "a verbatim quote. Under simulated API rate limits it sustains 166 papers per minute "
-              "with zero 429 errors; a run killed with SIGKILL resumes with no request paid twice; "
-              "2,896 arXiv papers parsed. Diagram: fetch, reader agent, critic, reviser loop, topics "
+              "a verbatim quote. Measured offline with deterministic stand-ins for the models: "
+              "under simulated API rate limits it sustains 166 papers per minute with zero 429 "
+              "errors, and a run killed with SIGKILL resumes with no request paid twice. 2,896 "
+              "arXiv papers parsed. Diagram: fetch, reader agent, critic, reviser loop, topics "
               "and report, with one gateway for every model call.")
     x = 40
     bottom = project_left(
@@ -789,7 +790,7 @@ def precis(t, mode):
         ["Python", "SQLite", "mypy --strict", "486 tests", "Batches API"])
     H = big_card(svg, t, W, bottom, 384)
     px, py, pw, ph = panel(svg, t, H, "Every paper, in parallel",
-                           "offline run: 2,889 papers read, verified and revised")
+                           "offline run with stand-in models: 2,889 papers end to end")
     fl = Flow(svg, t)
     e = py + (ph - 320) / 2
     x0, x1 = px + 24, px + pw - 24

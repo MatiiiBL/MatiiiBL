@@ -116,4 +116,4 @@ Full-stack social platform in C#, React, PostgreSQL and Python. Deployed Gemma o
 
 Spanish (native) · English (fluent) · Portuguese (advanced) · Chinese (learning)
 
-<sub>The graphics on this page are drawn by <a href="scripts/render.py">scripts/render.py</a>; the vecdex, minillm-metal and Tessera charts plot each project's benchmark results, and the Apex track is one of its evaluation circuits. To redraw them: <code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r scripts/requirements.txt &amp;&amp; .venv/bin/python scripts/render.py</code> (the fonts download on the first run).</sub>
+<sub>The graphics on this page are drawn by <a href="scripts/render.py">scripts/render.py</a>; the vecdex, minillm-metal and Tessera charts plot each project's benchmark results, and the Apex track is one of its evaluation circuits, drawn with the simulated lap-1 map and planned raceline from its planning benchmark. To redraw them: <code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r scripts/requirements.txt &amp;&amp; .venv/bin/python scripts/render.py</code> (the fonts download on the first run).</sub>

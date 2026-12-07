@@ -826,8 +826,10 @@ def precis(t, mode):
 
 # ---------------------------------------------------------------------------- apex
 
-# One generated circuit from the planning evaluation: the cones as mapped on lap 1, the
-# centerline and the minimum-curvature raceline with its speed profile (x, y, m/s).
+# Generated circuit gen1, one of the eleven closed-loop evaluation tracks, as the planning
+# benchmark draws it: the cone lines of a simulated lap-1 map (the benchmark's nominal map
+# errors, not the stack's own SLAM map), the centerline and the minimum-curvature raceline with
+# its planned speed profile (x, y, m/s).
 APEX_TRACK = json.loads((ROOT / "scripts" / "data" / "apex_track.json").read_text())
 
 
@@ -855,8 +857,9 @@ def apex(t, mode):
               "on eleven tracks, each starting with no map, finished with no cone hit (the tracks "
               "are not held out from tuning); median map error 1.4 cm after lap 1; the MPC's p99 "
               "compute time is 358 microseconds on one core. Drawing: one of the evaluation's "
-              "generated circuits with its cones as mapped on lap 1, the centerline and the "
-              "raceline, and a car driving the raceline at its planned speed.")
+              "generated circuits as the planning benchmark draws it, with the cone lines of a "
+              "simulated lap-1 map, the centerline and the planned raceline, and a car driving "
+              "the raceline at its planned speed.")
     x = 40
     bottom = project_left(
         svg, t, x, "Robotics · C++20", "Apex", "MatiiiBL/apex-driverless",
@@ -868,8 +871,8 @@ def apex(t, mode):
          ("358 µs", ["MPC p99 on one", "core (budget 2 ms)"])],
         ["C++20", "EKF-SLAM", "MPC", "Eigen", "582 tests"])
     H = big_card(svg, t, W, bottom, 384)
-    px, py, pw, ph = panel(svg, t, H, "An evaluation circuit, mapped then raced",
-                           "430 m generated track · cones as mapped on lap 1")
+    px, py, pw, ph = panel(svg, t, H, "An evaluation circuit and its raceline",
+                           "430 m generated track · cones from a simulated lap-1 map")
 
     # the track, rotated to fill the left of the panel
     bx0, by0 = px + 22, py + 72
@@ -935,13 +938,13 @@ def apex(t, mode):
         ly += 50
     entry(lambda u, v: f'<line x1="{u}" y1="{v}" x2="{u + 16}" y2="{v}" stroke="{t["text"]}" '
                        f'stroke-width="1.8" stroke-linecap="round"/>',
-          "raceline", f"{d['raceline_lap_s']:.1f} s per lap")
+          "raceline", f"{d['raceline_lap_s']:.1f} s planned lap")
     entry(lambda u, v: f'<line x1="{u}" y1="{v}" x2="{u + 16}" y2="{v}" stroke="{t["text3"]}" '
                        f'stroke-dasharray="3 3"/>',
-          "centerline", f"{d['centerline_lap_s']:.1f} s per lap")
+          "centerline", f"{d['centerline_lap_s']:.1f} s planned lap")
     entry(lambda u, v: f'<circle cx="{u + 4}" cy="{v}" r="2.6" fill="{t["series"][1]}"/>'
                        f'<circle cx="{u + 12}" cy="{v}" r="2.6" fill="{yellow}"/>',
-          "cones", "mapped on lap 1")
+          "cones", "simulated map")
     lo, hi = min(p[2] for p in race), max(p[2] for p in race)
     entry(lambda u, v: f'<circle cx="{u + 8}" cy="{v}" r="4.2" fill="{t["accent"]}"/>',
           "car", f"{lo:.0f}–{hi:.0f} m/s, 3× speed")

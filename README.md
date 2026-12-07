@@ -15,7 +15,7 @@ Outside class I'm on **Columbia Formula Racing**.
 
 | Project | What it is | Headline result |
 |---|---|---|
-| [Pulse](https://github.com/MatiiiBL/riscv-npu-soc) | RISC-V SoC + INT8 systolic NPU, SystemVerilog | MNIST 115× faster on the NPU than the CPU; 2.86 CoreMark/MHz |
+| [Pulse](https://github.com/MatiiiBL/riscv-npu-soc) | RISC-V SoC + INT8 systolic NPU, SystemVerilog | MNIST 115× faster on the NPU than the CPU; 2.86 CoreMark/MHz (RTL simulation) |
 | [Apex](https://github.com/MatiiiBL/apex-driverless) | Formula Student Driverless stack and its simulator, C++20 | 33/33 ten-lap runs starting with no map, no cone hit; MPC 358 µs p99 |
 | [vecdex](https://github.com/MatiiiBL/HNSW_vector_search) | HNSW vector search, C++20 | 18,000 QPS at 96.4% recall@10 on SIFT1M, 1.78× FAISS HNSW |
 | [minillm](https://github.com/MatiiiBL/LLM-inference-engine) | Llama-architecture inference engine, C++20 | Greedy tokens match PyTorch exactly; Q8_0 weights 3.8× smaller |
@@ -27,7 +27,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/riscv-npu-soc">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/pulse-dark.svg">
-    <img alt="Pulse: a RISC-V SoC in SystemVerilog, a 5-stage RV32IM CPU driving an 8×8 INT8 systolic-array NPU. MNIST runs 115× faster on the NPU than on the CPU, the NPU sustains 58.9 of 64 MACs per cycle, and the CPU scores 2.86 CoreMark/MHz at 40 MHz on an ECP5 FPGA." src="assets/pulse-light.svg" width="100%">
+    <img alt="Pulse: a RISC-V SoC in SystemVerilog, a 5-stage RV32IM CPU driving an 8×8 INT8 systolic-array NPU. In cycle-accurate RTL simulation MNIST runs 115× faster on the NPU than on the CPU, the NPU sustains up to 58.9 of 64 MACs per cycle, and the CPU scores 2.86 CoreMark/MHz; the FPGA build meets timing at 40 MHz on an ECP5 but has not run on a board yet." src="assets/pulse-light.svg" width="100%">
   </picture>
 </a>
 

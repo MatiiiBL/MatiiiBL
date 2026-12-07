@@ -676,17 +676,18 @@ def pulse(t, mode):
     W = 1000
     svg = Svg(W, 0, "Pulse: a RISC-V SoC with an INT8 systolic-array NPU",
               "A 5-stage pipelined RV32IM CPU driving an 8 by 8 INT8 systolic-array NPU, verified "
-              "against a C++ reference simulator and closed at 40 MHz on a Lattice ECP5 FPGA. MNIST "
-              "runs 115 times faster on the NPU than on the CPU alone; the NPU sustains 58.9 of 64 "
-              "MACs per cycle; the CPU scores 2.86 CoreMark/MHz. Diagram: the CPU, instruction "
+              "against a C++ reference simulator; the FPGA build meets timing at 40 MHz on a Lattice "
+              "ECP5 but has not run on a board yet. In cycle-accurate RTL simulation, MNIST runs 115 "
+              "times faster on the NPU than on the CPU alone; the NPU sustains up to 58.9 of 64 MACs "
+              "per cycle; the CPU scores 2.86 CoreMark/MHz. Diagram: the CPU, instruction "
               "memory, the NPU and banked data memory shared through a 32-bit CPU port and a "
               "16-byte-per-cycle DMA port.")
     x = 40
     bottom = project_left(
         svg, t, x, "Hardware · SystemVerilog", "Pulse", "MatiiiBL/riscv-npu-soc",
         "A 5-stage pipelined RV32IM CPU driving an 8×8 INT8 systolic-array NPU with its own DMA, "
-        "checked instruction by instruction against a C++ reference simulator and closed at "
-        "40 MHz on an ECP5 FPGA.",
+        "checked against a C++ reference simulator. Measured in RTL simulation at the 40 MHz its "
+        "ECP5 FPGA build meets.",
         [("115×", ["faster MNIST on the", "NPU than the CPU"]),
          ("58.9", ["of 64 MACs/cycle", "on a full tile"]),
          ("2.86", ["CoreMark/MHz,", "114/s at 40 MHz"])],

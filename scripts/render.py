@@ -772,9 +772,10 @@ def pulse(t, mode):
 
 def precis(t, mode):
     W = 1000
-    svg = Svg(W, 0, "Précis: parallel LLM agents that read and verify research papers",
-              "LLM agents read thousands of papers in parallel; a critic checks every claim against "
-              "a verbatim quote. Measured offline with deterministic stand-ins for the models: "
+    svg = Svg(W, 0, "Précis: a pipeline for parallel LLM agents that read and check research papers",
+              "A pipeline built for LLM agents to read thousands of papers in parallel; a critic "
+              "checks the TL;DR and each finding against a verbatim quote. Measured offline with "
+              "deterministic stand-ins for the models, not a real LLM: "
               "under simulated API rate limits it sustains 166 papers per minute with zero 429 "
               "errors, and a run killed with SIGKILL resumes with no request paid twice. 2,896 "
               "arXiv papers parsed. Diagram: fetch, reader agent, critic, reviser loop, topics "
@@ -782,9 +783,9 @@ def precis(t, mode):
     x = 40
     bottom = project_left(
         svg, t, x, "LLM agents · Python", "Précis", "MatiiiBL/precis",
-        "LLM agents read thousands of papers in parallel: a reader navigates each paper with "
-        "tools, a critic checks every claim against a verbatim quote, and failed claims are "
-        "rewritten and checked again.",
+        "Built for LLM agents to read thousands of papers in parallel: a reader navigates each "
+        "paper with tools, a critic checks the TL;DR and each finding against a verbatim quote, "
+        "and failed claims are rewritten and checked again.",
         [("166", ["papers/min under", "simulated rate limits"]),
          ("0", ["requests paid twice", "after a SIGKILL"]),
          ("2,896", ["arXiv papers", "parsed (99.2%)"])],

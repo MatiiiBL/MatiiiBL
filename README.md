@@ -69,7 +69,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/precis">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/precis-dark.svg">
-    <img alt="Précis: LLM agents that read and verify thousands of research papers in parallel. Measured offline with stand-in models: 166 papers/min under simulated API rate limits and no request paid twice after a SIGKILL. 2,896 arXiv papers parsed." src="assets/precis-light.svg" width="100%">
+    <img alt="Précis: a pipeline built for LLM agents to read and check thousands of research papers in parallel. Measured offline with stand-in models, not a real LLM: 166 papers/min under simulated API rate limits and no request paid twice after a SIGKILL. 2,896 arXiv papers parsed." src="assets/precis-light.svg" width="100%">
   </picture>
 </a>
 

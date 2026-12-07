@@ -676,19 +676,21 @@ def pulse(t, mode):
     W = 1000
     svg = Svg(W, 0, "Pulse: a RISC-V SoC with an INT8 systolic-array NPU",
               "A 5-stage pipelined RV32IM CPU driving an 8 by 8 INT8 systolic-array NPU, verified "
-              "against a C++ reference simulator and closed at 40 MHz on a Lattice ECP5 FPGA. MNIST "
-              "runs 115 times faster on the NPU than on the CPU alone; the NPU sustains 58.9 of 64 "
-              "MACs per cycle; the CPU scores 2.86 CoreMark/MHz. Diagram: the CPU, instruction "
+              "against a C++ reference simulator; the FPGA build meets timing at 40 MHz on a Lattice "
+              "ECP5 but has not run on a board yet. In cycle-accurate RTL simulation, MNIST runs 115 "
+              "times faster on the NPU than on the CPU alone; the NPU reaches up to 58.9 of 64 MACs "
+              "per cycle on a tile whose operands are already in its buffers; the CPU scores 2.86 "
+              "CoreMark/MHz. Diagram: the CPU, instruction "
               "memory, the NPU and banked data memory shared through a 32-bit CPU port and a "
               "16-byte-per-cycle DMA port.")
     x = 40
     bottom = project_left(
         svg, t, x, "Hardware · SystemVerilog", "Pulse", "MatiiiBL/riscv-npu-soc",
         "A 5-stage pipelined RV32IM CPU driving an 8×8 INT8 systolic-array NPU with its own DMA, "
-        "checked instruction by instruction against a C++ reference simulator and closed at "
-        "40 MHz on an ECP5 FPGA.",
+        "checked against a C++ reference simulator. Measured in RTL simulation at the 40 MHz its "
+        "ECP5 FPGA build meets.",
         [("115×", ["faster MNIST on the", "NPU than the CPU"]),
-         ("58.9", ["of 64 MACs/cycle", "on a full tile"]),
+         ("58.9", ["of 64 MACs/cycle,", "operands in buffers"]),
          ("2.86", ["CoreMark/MHz,", "114/s at 40 MHz"])],
         ["SystemVerilog", "Verilator", "cocotb", "RISC-V", "ECP5"])
     H = big_card(svg, t, W, bottom, 384)
@@ -770,25 +772,27 @@ def pulse(t, mode):
 
 def precis(t, mode):
     W = 1000
-    svg = Svg(W, 0, "Précis: parallel LLM agents that read and verify research papers",
-              "LLM agents read thousands of papers in parallel; a critic checks every claim against "
-              "a verbatim quote. Under simulated API rate limits it sustains 166 papers per minute "
-              "with zero 429 errors; a run killed with SIGKILL resumes with no request paid twice; "
-              "2,896 arXiv papers parsed. Diagram: fetch, reader agent, critic, reviser loop, topics "
+    svg = Svg(W, 0, "Précis: a pipeline for parallel LLM agents that read and check research papers",
+              "A pipeline built for LLM agents to read thousands of papers in parallel; a critic "
+              "checks the TL;DR and each finding against a verbatim quote. Measured offline with "
+              "deterministic stand-ins for the models, not a real LLM: "
+              "under simulated API rate limits it sustains 166 papers per minute with zero 429 "
+              "errors, and a run killed with SIGKILL resumes with no request paid twice. 2,896 "
+              "arXiv papers parsed. Diagram: fetch, reader agent, critic, reviser loop, topics "
               "and report, with one gateway for every model call.")
     x = 40
     bottom = project_left(
         svg, t, x, "LLM agents · Python", "Précis", "MatiiiBL/precis",
-        "LLM agents read thousands of papers in parallel: a reader navigates each paper with "
-        "tools, a critic checks every claim against a verbatim quote, and failed claims are "
-        "rewritten and checked again.",
+        "Built for LLM agents to read thousands of papers in parallel: a reader navigates each "
+        "paper with tools, a critic checks the TL;DR and each finding against a verbatim quote, "
+        "and failed claims are rewritten and checked again.",
         [("166", ["papers/min under", "simulated rate limits"]),
          ("0", ["requests paid twice", "after a SIGKILL"]),
          ("2,896", ["arXiv papers", "parsed (99.2%)"])],
         ["Python", "SQLite", "mypy --strict", "486 tests", "Batches API"])
     H = big_card(svg, t, W, bottom, 384)
     px, py, pw, ph = panel(svg, t, H, "Every paper, in parallel",
-                           "offline run: 2,889 papers read, verified and revised")
+                           "offline run with stand-in models: 2,889 papers end to end")
     fl = Flow(svg, t)
     e = py + (ph - 320) / 2
     x0, x1 = px + 24, px + pw - 24
@@ -824,8 +828,10 @@ def precis(t, mode):
 
 # ---------------------------------------------------------------------------- apex
 
-# One generated circuit from the planning evaluation: the cones as mapped on lap 1, the
-# centerline and the minimum-curvature raceline with its speed profile (x, y, m/s).
+# Generated circuit gen1, one of the eleven closed-loop evaluation tracks, as the planning
+# benchmark draws it: the cone lines of a simulated lap-1 map (the benchmark's nominal map
+# errors, not the stack's own SLAM map), the centerline and the minimum-curvature raceline with
+# its planned speed profile (x, y, m/s).
 APEX_TRACK = json.loads((ROOT / "scripts" / "data" / "apex_track.json").read_text())
 
 
@@ -847,26 +853,28 @@ def apex(t, mode):
     W = 1000
     d = APEX_TRACK
     svg = Svg(W, 0, "Apex: an autonomous Formula Student Driverless stack in C++20",
-              "An autonomous racing stack and the simulator it races in. On a cone track it has "
-              "never seen, the car maps the cones on lap 1 with LiDAR, camera and EKF-SLAM, then "
-              "races laps 2 to 10 on a minimum-curvature raceline with model predictive control. "
-              "33 of 33 ten-lap runs on unseen tracks finished with no cone hit; median map error "
-              "1.4 cm after lap 1; the MPC's p99 compute time is 358 microseconds on one core. "
-              "Drawing: a generated circuit with its cones as mapped on lap 1, the centerline and "
-              "the raceline, and a car driving the raceline at its planned speed.")
+              "An autonomous racing stack and the simulator it races in. Starting with no map, the "
+              "car maps the cones on lap 1 with LiDAR, camera and EKF-SLAM, then races laps 2 to 10 "
+              "on a minimum-curvature raceline with model predictive control. 33 of 33 ten-lap runs "
+              "on eleven tracks, each starting with no map, finished with no cone hit (the tracks "
+              "are not held out from tuning); median map error 1.4 cm after lap 1; the MPC's p99 "
+              "compute time is 358 microseconds on one core. Drawing: one of the evaluation's "
+              "generated circuits as the planning benchmark draws it, with the cone lines of a "
+              "simulated lap-1 map, the centerline and the planned raceline, and a car driving "
+              "the raceline at its planned speed.")
     x = 40
     bottom = project_left(
         svg, t, x, "Robotics · C++20", "Apex", "MatiiiBL/apex-driverless",
-        "A Formula Student Driverless stack and the simulator it races in. On a track it has "
-        "never seen, lap 1 maps the cones with LiDAR, camera and EKF-SLAM; laps 2–10 race a "
+        "A Formula Student Driverless stack and the simulator it races in. Starting with no "
+        "map, lap 1 maps the cones with LiDAR, camera and EKF-SLAM; laps 2–10 race a "
         "minimum-curvature raceline with MPC.",
-        [("33/33", ["10-lap runs on unseen", "tracks, 0 cones hit"]),
+        [("33/33", ["10-lap runs from no", "map, 0 cones hit"]),
          ("1.4 cm", ["median map error", "after lap 1"]),
          ("358 µs", ["MPC p99 on one", "core (budget 2 ms)"])],
-        ["C++20", "EKF-SLAM", "MPC", "Eigen", "507 tests"])
+        ["C++20", "EKF-SLAM", "MPC", "Eigen", "582 tests"])
     H = big_card(svg, t, W, bottom, 384)
-    px, py, pw, ph = panel(svg, t, H, "An unseen circuit, mapped then raced",
-                           "430 m generated track · cones as mapped on lap 1")
+    px, py, pw, ph = panel(svg, t, H, "An evaluation circuit and its raceline",
+                           "430 m generated track · cones from a simulated lap-1 map")
 
     # the track, rotated to fill the left of the panel
     bx0, by0 = px + 22, py + 72
@@ -932,13 +940,13 @@ def apex(t, mode):
         ly += 50
     entry(lambda u, v: f'<line x1="{u}" y1="{v}" x2="{u + 16}" y2="{v}" stroke="{t["text"]}" '
                        f'stroke-width="1.8" stroke-linecap="round"/>',
-          "raceline", f"{d['raceline_lap_s']:.1f} s per lap")
+          "raceline", f"{d['raceline_lap_s']:.1f} s planned lap")
     entry(lambda u, v: f'<line x1="{u}" y1="{v}" x2="{u + 16}" y2="{v}" stroke="{t["text3"]}" '
                        f'stroke-dasharray="3 3"/>',
-          "centerline", f"{d['centerline_lap_s']:.1f} s per lap")
+          "centerline", f"{d['centerline_lap_s']:.1f} s planned lap")
     entry(lambda u, v: f'<circle cx="{u + 4}" cy="{v}" r="2.6" fill="{t["series"][1]}"/>'
                        f'<circle cx="{u + 12}" cy="{v}" r="2.6" fill="{yellow}"/>',
-          "cones", "mapped on lap 1")
+          "cones", "simulated map")
     lo, hi = min(p[2] for p in race), max(p[2] for p in race)
     entry(lambda u, v: f'<circle cx="{u + 8}" cy="{v}" r="4.2" fill="{t["accent"]}"/>',
           "car", f"{lo:.0f}–{hi:.0f} m/s, 3× speed")
@@ -1224,11 +1232,12 @@ SLIMS = {
             "search match NYC households to energy assistance programs."),
     "shellc": dict(
         kicker="Systems · POSIX", title="ShellC", award=None,
-        desc="A bash-like Unix shell in C: quote-aware parser, builtins, fork/exec with exit-status "
-             "reporting, SIGPIPE handling, and byte-at-a-time stdin so child processes share input "
-             "correctly. No heap allocation.",
+        desc="A small Unix shell in C: quote-aware parser, cd and exit built in, fork/exec with "
+             "exit-status reporting, SIGPIPE handling, and byte-at-a-time stdin so child processes "
+             "share input correctly. No pipes or redirection; no heap allocation.",
         tags=["C", "POSIX", "make", "CI"], repo="MatiiiBL/ShellC",
-        alt="ShellC: a small bash-like Unix shell written in C with no heap allocation."),
+        alt="ShellC: a small Unix shell written in C that runs programs, has cd and exit built "
+            "in and allocates no heap memory; it has no pipes or redirection."),
 }
 
 

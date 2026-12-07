@@ -15,26 +15,26 @@ Outside class I'm on **Columbia Formula Racing**.
 
 | Project | What it is | Headline result |
 |---|---|---|
-| [Pulse](https://github.com/MatiiiBL/riscv-npu-soc) | RISC-V SoC + INT8 systolic NPU, SystemVerilog | MNIST 115× faster on the NPU than the CPU; 2.86 CoreMark/MHz |
-| [Apex](https://github.com/MatiiiBL/apex-driverless) | Formula Student Driverless stack, C++20 | 33/33 ten-lap runs on unseen tracks, no cone hit; MPC 358 µs p99 |
+| [Pulse](https://github.com/MatiiiBL/riscv-npu-soc) | RISC-V SoC + INT8 systolic NPU, SystemVerilog | MNIST 115× faster on the NPU than the CPU; 2.86 CoreMark/MHz (RTL simulation) |
+| [Apex](https://github.com/MatiiiBL/apex-driverless) | Formula Student Driverless stack and its simulator, C++20 | 33/33 ten-lap runs starting with no map, no cone hit; MPC 358 µs p99 |
 | [vecdex](https://github.com/MatiiiBL/HNSW_vector_search) | HNSW vector search, C++20 | 18,000 QPS at 96.4% recall@10 on SIFT1M, 1.78× FAISS HNSW |
 | [minillm](https://github.com/MatiiiBL/LLM-inference-engine) | Llama-architecture inference engine, C++20 | Greedy tokens match PyTorch exactly; Q8_0 weights 3.8× smaller |
 | [minillm-metal](https://github.com/MatiiiBL/minillm-metal) | Metal GPU backend for minillm | 512-token BF16 prefill 3.48× faster than the CPU engine |
 | [Tessera](https://github.com/MatiiiBL/tessera) | Tensor compiler for Apple silicon | GPT-2 1.56× faster than PyTorch MPS on the M4 GPU |
-| [Précis](https://github.com/MatiiiBL/precis) | Parallel LLM paper-verification pipeline | 166 papers/min under simulated rate limits |
+| [Précis](https://github.com/MatiiiBL/precis) | Parallel LLM paper-verification pipeline | 166 papers/min under simulated rate limits, with stand-in models |
 
 
 <a href="https://github.com/MatiiiBL/riscv-npu-soc">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/pulse-dark.svg">
-    <img alt="Pulse: a RISC-V SoC in SystemVerilog, a 5-stage RV32IM CPU driving an 8×8 INT8 systolic-array NPU. MNIST runs 115× faster on the NPU than on the CPU, the NPU sustains 58.9 of 64 MACs per cycle, and the CPU scores 2.86 CoreMark/MHz at 40 MHz on an ECP5 FPGA." src="assets/pulse-light.svg" width="100%">
+    <img alt="Pulse: a RISC-V SoC in SystemVerilog, a 5-stage RV32IM CPU driving an 8×8 INT8 systolic-array NPU. In cycle-accurate RTL simulation MNIST runs 115× faster on the NPU than on the CPU, the NPU reaches up to 58.9 of 64 MACs per cycle on a tile whose operands are already in its buffers, and the CPU scores 2.86 CoreMark/MHz; the FPGA build meets timing at 40 MHz on an ECP5 but has not run on a board yet." src="assets/pulse-light.svg" width="100%">
   </picture>
 </a>
 
 <a href="https://github.com/MatiiiBL/apex-driverless">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/apex-dark.svg">
-    <img alt="Apex: an autonomous Formula Student Driverless stack in C++20 and the simulator it races in. Lap 1 maps an unseen cone track with LiDAR, camera and EKF-SLAM; laps 2 to 10 race a minimum-curvature raceline with MPC. 33 of 33 ten-lap runs on unseen tracks finished with no cone hit, the map is accurate to 1.4 cm (median), and the MPC runs in 358 microseconds at p99." src="assets/apex-light.svg" width="100%">
+    <img alt="Apex: an autonomous Formula Student Driverless stack in C++20 and the simulator it races in. Starting with no map, lap 1 maps a cone track with LiDAR, camera and EKF-SLAM; laps 2 to 10 race a minimum-curvature raceline with MPC. 33 of 33 ten-lap runs on eleven tracks finished with no cone hit (each run starts with no map, but the tracks are not held out from tuning), the map is accurate to 1.4 cm (median), and the MPC runs in 358 microseconds at p99." src="assets/apex-light.svg" width="100%">
   </picture>
 </a>
 
@@ -62,14 +62,14 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/tessera">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tessera-dark.svg">
-    <img alt="Tessera: a tensor compiler for Apple silicon that compiles ONNX models through graph fusion, a TensorIR-style loop IR and a learned-cost-model autotuner to C (NEON and SME) or Metal. On the M4 GPU it beats PyTorch and ONNX Runtime on ResNet-50, MobileNetV2, BERT and GPT-2 (GPT-2 1.56 times faster than PyTorch MPS), with outputs within 3e-6 of ONNX Runtime." src="assets/tessera-light.svg" width="100%">
+    <img alt="Tessera: a tensor compiler for Apple silicon that compiles ONNX models through graph fusion, a TensorIR-style loop IR and a learned-cost-model autotuner to C (NEON and SME) or Metal. On the M4 GPU it beats eager PyTorch (CPU and MPS) and ONNX Runtime (CPU) on ResNet-50, MobileNetV2, BERT and GPT-2 (GPT-2 1.56 times faster than PyTorch MPS), with outputs within 3e-6 of ONNX Runtime." src="assets/tessera-light.svg" width="100%">
   </picture>
 </a>
 
 <a href="https://github.com/MatiiiBL/precis">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/precis-dark.svg">
-    <img alt="Précis: LLM agents that read and verify thousands of research papers in parallel. 166 papers/min under simulated API rate limits, no request paid twice after a SIGKILL, 2,896 arXiv papers parsed." src="assets/precis-light.svg" width="100%">
+    <img alt="Précis: a pipeline built for LLM agents to read and check thousands of research papers in parallel. Measured offline with stand-in models, not a real LLM: 166 papers/min under simulated API rate limits and no request paid twice after a SIGKILL. 2,896 arXiv papers parsed." src="assets/precis-light.svg" width="100%">
   </picture>
 </a>
 
@@ -90,7 +90,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/ShellC">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/shellc-dark.svg">
-    <img alt="ShellC: a bash-like Unix shell in C with no heap allocation." src="assets/shellc-light.svg" width="100%">
+    <img alt="ShellC: a small Unix shell in C with cd and exit built in and no heap allocation; no pipes or redirection." src="assets/shellc-light.svg" width="100%">
   </picture>
 </a>
 
@@ -103,7 +103,7 @@ AI backend of an EMS platform for EMTs and paramedics. I designed the anti-hallu
 Picked from 30,000+ applicants. In the 48-hour build sprint I wrote an agentic Python pipeline that runs parallel LLM summarization over 2,000+ research PDFs.
 
 **AdAstra** · Software Engineer Intern · Montevideo · Sep – Dec 2024<br>
-Full-stack social platform in C#, React, PostgreSQL and Python. Deployed Gemma 3 on-premise to flag AI-generated images and stop fraud.
+Full-stack social platform in C#, React, PostgreSQL and Python. Deployed Gemma on-premise to flag AI-generated images and stop fraud.
 
 ### Toolbox
 
@@ -116,4 +116,4 @@ Full-stack social platform in C#, React, PostgreSQL and Python. Deployed Gemma 3
 
 Spanish (native) · English (fluent) · Portuguese (advanced) · Chinese (learning)
 
-<sub>The graphics on this page are drawn by <a href="scripts/render.py">scripts/render.py</a>; the vecdex, minillm-metal and Tessera charts plot each project's benchmark results, and the Apex track is one of its evaluation circuits.</sub>
+<sub>The graphics on this page are drawn by <a href="scripts/render.py">scripts/render.py</a>; the vecdex, minillm-metal and Tessera charts plot each project's benchmark results, and the Apex track is one of its evaluation circuits, drawn with the simulated lap-1 map and planned raceline from its planning benchmark. To redraw them: <code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r scripts/requirements.txt &amp;&amp; .venv/bin/python scripts/render.py</code> (the fonts download on the first run).</sub>

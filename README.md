@@ -62,7 +62,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/tessera">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tessera-dark.svg">
-    <img alt="Tessera: a tensor compiler for Apple silicon that compiles ONNX models through graph fusion, a TensorIR-style loop IR and a learned-cost-model autotuner to C (NEON and SME) or Metal. On the M4 GPU it beats PyTorch and ONNX Runtime on ResNet-50, MobileNetV2, BERT and GPT-2 (GPT-2 1.56 times faster than PyTorch MPS), with outputs within 3e-6 of ONNX Runtime." src="assets/tessera-light.svg" width="100%">
+    <img alt="Tessera: a tensor compiler for Apple silicon that compiles ONNX models through graph fusion, a TensorIR-style loop IR and a learned-cost-model autotuner to C (NEON and SME) or Metal. On the M4 GPU it beats eager PyTorch (CPU and MPS) and ONNX Runtime (CPU) on ResNet-50, MobileNetV2, BERT and GPT-2 (GPT-2 1.56 times faster than PyTorch MPS), with outputs within 3e-6 of ONNX Runtime." src="assets/tessera-light.svg" width="100%">
   </picture>
 </a>
 

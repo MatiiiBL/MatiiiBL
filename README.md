@@ -27,7 +27,7 @@ Outside class I'm on **Columbia Formula Racing**.
 <a href="https://github.com/MatiiiBL/riscv-npu-soc">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/pulse-dark.svg">
-    <img alt="Pulse: a RISC-V SoC in SystemVerilog, a 5-stage RV32IM CPU driving an 8×8 INT8 systolic-array NPU. In cycle-accurate RTL simulation MNIST runs 115× faster on the NPU than on the CPU, the NPU sustains up to 58.9 of 64 MACs per cycle, and the CPU scores 2.86 CoreMark/MHz; the FPGA build meets timing at 40 MHz on an ECP5 but has not run on a board yet." src="assets/pulse-light.svg" width="100%">
+    <img alt="Pulse: a RISC-V SoC in SystemVerilog, a 5-stage RV32IM CPU driving an 8×8 INT8 systolic-array NPU. In cycle-accurate RTL simulation MNIST runs 115× faster on the NPU than on the CPU, the NPU reaches up to 58.9 of 64 MACs per cycle on a tile whose operands are already in its buffers, and the CPU scores 2.86 CoreMark/MHz; the FPGA build meets timing at 40 MHz on an ECP5 but has not run on a board yet." src="assets/pulse-light.svg" width="100%">
   </picture>
 </a>
 

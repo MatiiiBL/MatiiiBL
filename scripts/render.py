@@ -678,8 +678,9 @@ def pulse(t, mode):
               "A 5-stage pipelined RV32IM CPU driving an 8 by 8 INT8 systolic-array NPU, verified "
               "against a C++ reference simulator; the FPGA build meets timing at 40 MHz on a Lattice "
               "ECP5 but has not run on a board yet. In cycle-accurate RTL simulation, MNIST runs 115 "
-              "times faster on the NPU than on the CPU alone; the NPU sustains up to 58.9 of 64 MACs "
-              "per cycle; the CPU scores 2.86 CoreMark/MHz. Diagram: the CPU, instruction "
+              "times faster on the NPU than on the CPU alone; the NPU reaches up to 58.9 of 64 MACs "
+              "per cycle on a tile whose operands are already in its buffers; the CPU scores 2.86 "
+              "CoreMark/MHz. Diagram: the CPU, instruction "
               "memory, the NPU and banked data memory shared through a 32-bit CPU port and a "
               "16-byte-per-cycle DMA port.")
     x = 40
@@ -689,7 +690,7 @@ def pulse(t, mode):
         "checked against a C++ reference simulator. Measured in RTL simulation at the 40 MHz its "
         "ECP5 FPGA build meets.",
         [("115×", ["faster MNIST on the", "NPU than the CPU"]),
-         ("58.9", ["of 64 MACs/cycle", "on a full tile"]),
+         ("58.9", ["of 64 MACs/cycle,", "operands in buffers"]),
          ("2.86", ["CoreMark/MHz,", "114/s at 40 MHz"])],
         ["SystemVerilog", "Verilator", "cocotb", "RISC-V", "ECP5"])
     H = big_card(svg, t, W, bottom, 384)

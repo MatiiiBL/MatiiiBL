@@ -103,7 +103,7 @@ AI backend of an EMS platform for EMTs and paramedics. I designed the anti-hallu
 Picked from 30,000+ applicants. In the 48-hour build sprint I wrote an agentic Python pipeline that runs parallel LLM summarization over 2,000+ research PDFs.
 
 **AdAstra** · Software Engineer Intern · Montevideo · Sep – Dec 2024<br>
-Full-stack social platform in C#, React, PostgreSQL and Python. Deployed Gemma 3 on-premise to flag AI-generated images and stop fraud.
+Full-stack social platform in C#, React, PostgreSQL and Python. Deployed Gemma on-premise to flag AI-generated images and stop fraud.
 
 ### Toolbox
 
